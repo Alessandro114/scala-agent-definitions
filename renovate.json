@@ -3,14 +3,14 @@
   "extends": ["config:recommended", ":dependencyDashboard"],
   "labels": ["dependencies"],
   "timezone": "Europe/Rome",
-  "schedule": ["before 6am on monday"],
+  "schedule": ["before 6am on the first day of the month"],
   "prConcurrentLimit": 5,
   "packageRules": [
     {
-      "description": "patch and minor: grouped into a single PR and automerge IF CI passes.",
+      "description": "patch and minor: grouped into a single PR, NO automerge: CI does not run by itself on renovate/* branches (see ci.yml), so automerge would merge untested code.",
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "minor updates",
-      "automerge": true
+      "automerge": false
     },
     {
       "description": "major: always manual review, never automerge.",

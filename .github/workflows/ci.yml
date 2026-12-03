@@ -2,9 +2,13 @@ name: CI
 on:
   push: { branches: [main, master] }
   pull_request:
+  # Manual run: the way to test a Renovate PR (they do not start CI by themselves).
+  workflow_dispatch:
 
 jobs:
   test:
+    # Do not spend Actions minutes on Renovate branches; run CI by hand when merging one.
+    if: ${{ !startsWith(github.head_ref, 'renovate/') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
