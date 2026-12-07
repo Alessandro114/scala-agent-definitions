@@ -198,6 +198,14 @@ describe('buildAgentSystemPrompt', () => {
         expect(buildAgentSystemPrompt(IGNOTO)).toBe('');
     });
 
+    it('con un livello di autonomia non definito usa SEMI-AUTO e non stampa undefined', () => {
+        // Il tipo ammette solo 0..3, ma chi chiama da JS può passare altro:
+        // il fallback deve dare un prompt valido, non "undefined".
+        const p = buildAgentSystemPrompt('dine', 9 as unknown as 0);
+        expect(p).toContain('Autonomy Mode: SEMI-AUTO');
+        expect(p).not.toContain('undefined');
+    });
+
     it('non lascia mai undefined nel testo, per nessun verticale', () => {
         for (const v of getAllVerticals()) {
             for (const l of [0, 1, 2, 3] as const) {
